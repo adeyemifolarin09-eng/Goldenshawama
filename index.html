@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Golden shawarma </title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Golden Shawarma - Food Delivery</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        :root {
+            --primary: #FFD700;
+            --secondary: #D4AF37;
+            --dark: #1a1a1a;
+            --light: #f8f8f8;
+            --success: #28a745;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: var(--dark);
+            color: white;
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+
+        .logo i {
+            color: var(--primary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .mobile-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1381&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 6rem 5%;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--primary);
+            color: var(--dark);
+            padding: 0.9rem 2.5rem;
+            font-weight: 600;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            border: 2px solid var(--primary);
+        }
+
+        .cta-button:hover {
+            background-color: transparent;
+            color: var(--primary);
+        }
+
+        /* Menu Section */
+        .section-title {
+            text-align: center;
+            margin: 3rem 0 2rem;
+            font-size: 2.5rem;
+            color: var(--dark);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .section-title span {
+            color: var(--primary);
+        }
+
+        .menu-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 0 5% 5rem;
+        }
+
+        .menu-item {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .menu-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .menu-details {
+            padding: 1.5rem;
+        }
+
+        .menu-details h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-details p {
+            color: #666;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .price-order {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: var(--secondary);
+        }
+
+        .order-btn {
+            background-color: var(--dark);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+
+        .order-btn:hover {
+            background-color: var(--secondary);
+        }
+
+        /* Contact & Social Section */
+        .contact-section {
+            background-color: var(--dark);
+            color: white;
+            padding: 4rem 5%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+
+        .contact-info h3, .social-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .contact-card, .social-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s;
+        }
+
+        .contact-card:hover, .social-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .contact-card i, .social-card i {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-right: 15px;
+            vertical-align: middle;
+        }
+
+        .whatsapp-btn {
+            display: inline-block;
+            background-color: #25D366;
+            color: white;
+            padding: 0.8rem 1.8rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 1rem;
+            transition: background-color 0.3s;
+        }
+
+        .whatsapp-btn:hover {
+            background-color: #128C7E;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary);
+            color: var(--dark);
+            transform: translateY(-3px);
+        }
+
+        /* Cart Sidebar */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 350px;
+            height: 100vh;
+            background-color: white;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            overflow-y: auto;
+            transition: right 0.4s ease;
+            z-index: 1000;
+        }
+
+        .cart-sidebar.active {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 1rem;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .cart-items {
+            margin-bottom: 2rem;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item-info h4 {
+            font-size: 1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cart-item-controls button {
+            background-color: #f0f0f0;
+            border: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .cart-total {
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-top: 1.5rem;
+            text-align: right;
+            border-top: 2px solid #eee;
+            padding-top: 1rem;
+        }
+
+        .checkout-btn {
+            display: block;
+            width: 100%;
+            background-color: var(--success);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 5px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin-top: 1.5rem;
+            transition: background-color 0.3s;
+        }
+
+        .checkout-btn:hover {
+            background-color: #218838;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--primary);
+            color: var(--dark);
+            font-size: 0.8rem;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #111;
+            color: #aaa;
+            text-align: center;
+            padding: 2rem 5%;
+        }
+
+        .footer-logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .copyright {
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            color: #777;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            nav ul {
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: block;
+            }
+            
+            nav ul {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background-color: var(--dark);
+                flex-direction: column;
+                align-items: center;
+                padding-top: 3rem;
+                transition: left 0.3s;
+            }
+            
+            nav ul.active {
+                left: 0;
+            }
+            
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                padding: 4rem 5%;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .contact-section {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-utensils"></i>
+                <span>GOLDEN SHAWARMA</span>
+            </div>
+            
+            <div class="mobile-toggle" id="mobileToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li class="cart-icon" id="cartIcon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1>Golden Shawarma Delights</h1>
+        <p>Experience the authentic taste of Middle Eastern cuisine with our delicious shawarma, grilled to perfection and delivered hot to your doorstep. Order now and enjoy a 15% discount on your first order!</p>
+        <a href="#menu" class="cta-button">Order Now</a>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu">
+        <h2 class="section-title">Our <span>Menu</span></h2>
+        
+        <div class="menu-container">
+            <!-- Menu Item 1 -->
+            <div class="menu-item">
+                <img src="https://www.mecooks.com/wp-content/uploads/2025/10/IMGL1444-min-1024x683.jpg" alt="Chicken Shawarma" class="menu-img">
+                <div class="menu-details">
+                    <h3>Chicken Shawarma</h3>
+                    <p>Juicy chicken strips marinated in special spices, wrapped in fresh pita bread with veggies and our signature garlic sauce.</p>
+                    <div class="price-order">
+                        <span class="price">₦4,100</span>
+                        <button class="order-btn" data-item="Chicken Shawarma" data-price="2500">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Menu Item 2 -->
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1603360946369-dc9bb6258143?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1335&q=80" alt="Beef Shawarma" class="menu-img">
+                <div class="menu-details">
+                    <h3>Beef Shawarma</h3>
+                    <p>Tender beef slices with our special seasoning, served in pita bread with fresh vegetables and tahini sauce.</p>
+                    <div class="price-order">
+                        <span class="price">₦4,500</span>
+                        <button class="order-btn" data-item="Beef Shawarma" data-price="3000">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Menu Item 3 -->
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1626700051175-6818013e1d4f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1376&q=80" alt="Mixed Shawarma" class="menu-img">
+                <div class="menu-details">
+                    <h3>Mixed Shawarma</h3>
+                    <p>The perfect combination of chicken and beef shawarma, double the flavor in one delicious wrap.</p>
+                    <div class="price-order">
+                        <span class="price">₦5,000</span>
+                        <button class="order-btn" data-item="Mixed Shawarma" data-price="3500">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Menu Item 4 -->
+            <div class="menu-item">
+                <img src="https://lowcarbafrica.com/wp-content/uploads/2019/09/Asun-recipe-IG-1-1024x1024.jpg" alt="Falafel Wrap" class="menu-img">
+                <div class="menu-details">
+                    <h3>Asun</h3>
+                    <p>Smoky, tender goat meat chopped into bite-size pieces and stir-fried in a fiery blend of fresh peppers, onions, and local spices. Rich, spicy, and bursting with authentic Nigerian flavor in every bite.</p>
+                    <div class="price-order">
+                        <span class="price">₦2,500</span>
+                        <button class="order-btn" data-item="Asun" data-price="2000">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Menu Item 5 -->
+            <div class="menu-item">
+                <img src="https://www.deliciousmagazine.co.uk/wp-content/uploads/2024/09/2024D117_ITALIANSEO_POMODORO_2_X-1-768x960.jpg" alt="French Fries" class="menu-img">
+                <div class="menu-details">
+                    <h3>Pasta</h3>
+                    <p>Tender pasta stir-fried in a spicy, well-seasoned sauce with peppers, veggies, and protein for that bold Nigerian taste.</p>
+                    <div class="price-order">
+                        <span class="price">#4,500</span>
+                        <button class="order-btn" data-item="pasta" data-price="1200">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Menu Item 6 -->
+            <div class="menu-item">
+                <img src="https://nairametrics.com/wp-content/uploads/2022/11/Nigerian-soft-drinks-manufacturers-say-FG-proposed-could-cripple-industry.jpg" alt="Soft Drinks" class="menu-img">
+                <div class="menu-details">
+                    <h3>Soft Drinks</h3>
+                    <p>Refreshing beverages to complement your meal. Choose from Coke, Fanta, Sprite, or Water.</p>
+                    <div class="price-order">
+                        <span class="price">₦700</span>
+                        <button class="order-btn" data-item="Soft Drink" data-price="700">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Social Section -->
+    <section class="contact-section" id="contact">
+        <div class="contact-info">
+            <h3>Contact Us</h3>
+            
+            <div class="contact-card">
+                <i class="fab fa-whatsapp"></i>
+                <strong>WhatsApp:</strong> +2347041466531
+                <p>Click below to message us directly on WhatsApp for quick orders and inquiries.</p>
+                <a href="https://wa.me/2347041466531?text=Hello%20Golden%20Shawarma%2C%20I%20would%20like%20to%20place%20an%20order" class="whatsapp-btn" target="_blank">
+                    <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+                </a>
+            </div>
+            
+            <div class="contact-card">
+                <i class="fas fa-map-marker-alt"></i>
+                <strong>Delivery Areas:</strong>
+                <p>We deliver across Lagos Mainland. Free delivery for orders above ₦15,000.</p>
+            </div>
+            
+            <div class="contact-card">
+                <i class="fas fa-clock"></i>
+                <strong>Opening Hours:</strong>
+                <p>Monday - Sunday: 9:00 AM - 10:00 PM</p>
+            </div>
+        </div>
+        
+        <div class="social-info">
+            <h3>Follow Us</h3>
+            
+            <div class="social-card">
+                <i class="fab fa-instagram"></i>
+                <strong>Instagram:</strong> @gold_enshawarma
+                <p>Follow us for daily updates, new menu items, and special promotions.</p>
+                <div class="social-links">
+                    <a href="https://instagram.com/gold_enshawarma" target="_blank">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="social-card">
+                <i class="fab fa-tiktok"></i>
+                <strong>TikTok:</strong> @golde_nshawarma
+                <p>Check out our fun videos and cooking behind-the-scenes on TikTok.</p>
+                <div class="social-links">
+                    <a href="https://tiktok.com/@golde_nshawarma" target="_blank">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="social-card">
+                <i class="fas fa-hashtag"></i>
+                <strong>Social Media</strong>
+                <p>Connect with us on all our social media platforms for the latest updates.</p>
+                <div class="social-links">
+                    <a href="https://instagram.com/gold_enshawarma" target="_blank">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://tiktok.com/@golde_nshawarma" target="_blank">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+                    <a href="#">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Your Order</h3>
+            <button class="close-cart" id="closeCart">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be added here dynamically -->
+            <p id="emptyCartMessage">Your cart is empty. Add some delicious items!</p>
+        </div>
+        
+        <div class="cart-total">
+            Total: ₦<span id="cartTotal">0</span>
+        </div>
+        
+        <button class="checkout-btn" id="checkoutBtn">
+            <i class="fab fa-whatsapp"></i> Checkout on WhatsApp
+        </button>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">GOLDEN SHAWARMA</div>
+        <p>Serving authentic Middle Eastern flavors since 2020</p>
+        <div class="social-links" style="justify-content: center; margin-top: 1.5rem;">
+            <a href="https://instagram.com/gold_enshawarma" target="_blank">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://tiktok.com/@golde_nshawarma" target="_blank">
+                <i class="fab fa-tiktok"></i>
+            </a>
+            <a href="https://wa.me/2347041466531" target="_blank">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+        </div>
+        <p class="copyright">&copy; 2023 Golden Shawarma. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Mobile Navigation Toggle
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navMenu = document.getElementById('navMenu');
+        
+        mobileToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            mobileToggle.innerHTML = navMenu.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // Cart Functionality
+        const cartIcon = document.getElementById('cartIcon');
+        const cartSidebar = document.getElementById('cartSidebar');
+        const closeCart = document.getElementById('closeCart');
+        const cartCount = document.getElementById('cartCount');
+        const cartItems = document.getElementById('cartItems');
+        const cartTotal = document.getElementById('cartTotal');
+        const emptyCartMessage = document.getElementById('emptyCartMessage');
+        const checkoutBtn = document.getElementById('checkoutBtn');
+        const orderButtons = document.querySelectorAll('.order-btn');
+        
+        let cart = [];
+        
+        // Initialize cart from localStorage
+        if (localStorage.getItem('goldenShawarmaCart')) {
+            cart = JSON.parse(localStorage.getItem('goldenShawarmaCart'));
+            updateCartDisplay();
+        }
+        
+        // Toggle cart sidebar
+        cartIcon.addEventListener('click', () => {
+            cartSidebar.classList.add('active');
+        });
+        
+        closeCart.addEventListener('click', () => {
+            cartSidebar.classList.remove('active');
+        });
+        
+        // Add items to cart
+        orderButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const item = button.getAttribute('data-item');
+                const price = parseInt(button.getAttribute('data-price'));
+                
+                addToCart(item, price);
+                updateCartDisplay();
+                
+                // Show feedback
+                button.textContent = 'Added!';
+                button.style.backgroundColor = 'var(--success)';
+                setTimeout(() => {
+                    button.textContent = 'Add to Cart';
+                    button.style.backgroundColor = '';
+                }, 1500);
+            });
+        });
+        
+        function addToCart(item, price) {
+            // Check if item already exists in cart
+            const existingItemIndex = cart.findIndex(cartItem => cartItem.name === item);
+            
+            if (existingItemIndex > -1) {
+                // Increase quantity if item exists
+                cart[existingItemIndex].quantity += 1;
+            } else {
+                // Add new item to cart
+                cart.push({
+                    name: item,
+                    price: price,
+                    quantity: 1
+                });
+            }
+            
+            // Save to localStorage
+            localStorage.setItem('goldenShawarmaCart', JSON.stringify(cart));
+        }
+        
+        function updateCartDisplay() {
+            // Update cart count
+            const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+            cartCount.textContent = totalItems;
+            
+            // Update cart items
+            cartItems.innerHTML = '';
+            
+            if (cart.length === 0) {
+                emptyCartMessage.style.display = 'block';
+            } else {
+                emptyCartMessage.style.display = 'none';
+                
+                let total = 0;
+                
+                cart.forEach((item, index) => {
+                    const itemTotal = item.price * item.quantity;
+                    total += itemTotal;
+                    
+                    const cartItemElement = document.createElement('div');
+                    cartItemElement.className = 'cart-item';
+                    cartItemElement.innerHTML = `
+                        <div class="cart-item-info">
+                            <h4>${item.name}</h4>
+                            <p>₦${item.price} × ${item.quantity}</p>
+                        </div>
+                        <div class="cart-item-controls">
+                            <button class="decrease-item" data-index="${index}">-</button>
+                            <span>${item.quantity}</span>
+                            <button class="increase-item" data-index="${index}">+</button>
+                            <button class="remove-item" data-index="${index}"><i class="fas fa-trash"></i></button>
+                        </div>
+                    `;
+                    
+                    cartItems.appendChild(cartItemElement);
+                });
+                
+                // Update total
+                cartTotal.textContent = total;
+                
+                // Add event listeners to cart controls
+                document.querySelectorAll('.decrease-item').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const index = parseInt(this.getAttribute('data-index'));
+                        if (cart[index].quantity > 1) {
+                            cart[index].quantity -= 1;
+                        } else {
+                            cart.splice(index, 1);
+                        }
+                        localStorage.setItem('goldenShawarmaCart', JSON.stringify(cart));
+                        updateCartDisplay();
+                    });
+                });
+                
+                document.querySelectorAll('.increase-item').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const index = parseInt(this.getAttribute('data-index'));
+                        cart[index].quantity += 1;
+                        localStorage.setItem('goldenShawarmaCart', JSON.stringify(cart));
+                        updateCartDisplay();
+                    });
+                });
+                
+                document.querySelectorAll('.remove-item').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const index = parseInt(this.getAttribute('data-index'));
+                        cart.splice(index, 1);
+                        localStorage.setItem('goldenShawarmaCart', JSON.stringify(cart));
+                        updateCartDisplay();
+                    });
+                });
+            }
+        }
+        
+        // Checkout function
+        checkoutBtn.addEventListener('click', () => {
+            if (cart.length === 0) {
+                alert('Your cart is empty. Add some items before checkout.');
+                return;
+            }
+            
+            let message = "Hello Golden Shawarma! I would like to place an order:%0A%0A";
+            
+            cart.forEach(item => {
+                message += `- ${item.name} (${item.quantity} × ₦${item.price})%0A`;
+            });
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            message += `%0ATotal: ₦${total}%0A%0AMy delivery details:%0AName: ________%0AAddress: ________%0APhone: ________`;
+            
+            const whatsappUrl = `https://wa.me/2347041466531?text=${message}`;
+            window.open(whatsappUrl, '_blank');
+            
+            // Optional: Clear cart after checkout
+            // cart = [];
+            // localStorage.removeItem('goldenShawarmaCart');
+            // updateCartDisplay();
+            // cartSidebar.classList.remove('active');
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    // Close mobile menu if open
+                    navMenu.classList.remove('active');
+                    mobileToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                    
+                    // Scroll to target
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
